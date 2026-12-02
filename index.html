@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#faf6f2">
+<title>AMOR BEAUTY STUDIO — запись клиенток на автопилоте</title>
+<style>
+:root { --bg: #faf6f2; --ink: #2f2622; --acc: #a97d6b; --acc-d: #7c5546; --card: #fff; --line: #eadfd7; --soft: #f3e9e2; --muted: #7d6b61; --serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif; --r: 20px; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: .01em; }
+h1 { font-size: clamp(40px, 8.5vw, 80px); line-height: 1.02; }
+h2 { font-size: clamp(30px, 5.6vw, 52px); line-height: 1.08; }
+h3 { font-size: 26px; line-height: 1.15; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--acc) 60%, transparent); outline-offset: 3px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+section { padding: clamp(48px, 8vw, 96px) 0; }
+section.alt { background: #f5ede7; }
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 12px; color: var(--acc); font-weight: 600; margin-bottom: 12px; }
+.lead { font-size: clamp(17px, 2.3vw, 21px); color: var(--muted); max-width: 40em; margin-top: 14px; }
+.head { margin-bottom: clamp(24px, 4vw, 40px); }
+
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 18px; height: 62px; }
+.logo { font-family: var(--serif); font-weight: 700; font-size: 24px; letter-spacing: .14em; text-decoration: none; flex: 0 0 auto; }
+.logo small { display: block; font: 600 8px/1 -apple-system, sans-serif; letter-spacing: .34em; color: var(--muted); margin-top: 2px; }
+.nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { white-space: nowrap; text-decoration: none; font-size: 14px; padding: 8px 12px; border-radius: 99px; color: var(--muted); }
+.nav a:hover { background: var(--soft); color: var(--ink); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: background .2s, transform .15s; border: 0; font-size: 16px; }
+.btn:hover { background: var(--acc-d); }
+.btn:active { transform: scale(.98); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.btn.ghost:hover { background: var(--soft); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+.hero { padding-top: clamp(36px, 6vw, 72px); }
+.hero .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
+.badge { display: inline-block; background: var(--ink); color: #fff; border-radius: 99px; padding: 7px 16px; font-size: 13px; margin-bottom: 18px; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pics img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 22px; }
+.pics img:nth-child(2) { margin-top: 34px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.item .ico { width: 46px; height: 46px; border-radius: 14px; background: var(--soft); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+.item b { display: block; font-size: 18px; line-height: 1.25; margin-bottom: 6px; }
+.item p { color: var(--muted); font-size: 15.5px; }
+.item .win { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--acc-d); }
+ul.list { list-style: none; padding: 0; display: grid; gap: 12px; }
+ul.list li { position: relative; padding-left: 28px; font-size: 16.5px; }
+ul.list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 14px; height: 14px; border-radius: 50%; background: var(--soft); border: 4px solid var(--acc); box-sizing: border-box; }
+.callout { background: var(--soft); border-left: 4px solid var(--acc); border-radius: 14px; padding: 16px 20px; font-size: 16.5px; margin-bottom: 24px; }
+
+.calc { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+.calc label { display: grid; grid-template-columns: 1fr 104px; gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.calc input { width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font: inherit; text-align: right; color: var(--ink); }
+.calc input:focus { outline: 0; border-color: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 18%, transparent); }
+.big { font-family: var(--serif); font-size: clamp(46px, 9vw, 80px); line-height: 1; color: var(--acc-d); }
+.note { font-size: 13.5px; color: var(--muted); }
+.res { display: grid; gap: 16px; align-content: center; }
+.res .tot { border-top: 1px solid var(--line); padding-top: 16px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+.steps .card { position: relative; padding-top: 58px; }
+.steps .card::before { counter-increment: s; content: counter(s); position: absolute; top: 18px; left: 24px; font-family: var(--serif); font-size: 38px; color: var(--acc); line-height: 1; }
+.steps b { display: block; font-size: 18px; margin-bottom: 6px; }
+.steps p { color: var(--muted); font-size: 15px; }
+
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; justify-items: center; margin-top: 44px; }
+.phone { width: 100%; max-width: 270px; border-radius: 34px; padding: 9px; background: #231c19; box-shadow: 0 24px 50px -18px rgba(60, 40, 30, .45); }
+.phone img { border-radius: 26px; width: 100%; aspect-ratio: 390/844; object-fit: cover; object-position: top; }
+.cap { text-align: center; font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+.tgwrap { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+.tg { background: #e7ddd5; border-radius: 28px; padding: 16px; max-width: 420px; width: 100%; margin: 0 auto; box-shadow: 0 24px 50px -22px rgba(60, 40, 30, .4); }
+.tg .bar { background: #fff; border-radius: 16px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-weight: 600; font-size: 15px; }
+.tg .av { width: 34px; height: 34px; border-radius: 50%; background: var(--acc); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-weight: 700; }
+.msg { padding: 11px 15px; border-radius: 18px; font-size: 15px; max-width: 88%; margin-bottom: 8px; line-height: 1.45; }
+.msg.me { background: #dff0e3; margin-left: auto; border-bottom-right-radius: 5px; }
+.msg.bot { background: #fff; border-bottom-left-radius: 5px; }
+.msg small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.kb { display: grid; gap: 6px; margin: 0 0 12px; }
+.kb div { display: grid; grid-auto-flow: column; gap: 6px; grid-auto-columns: 1fr; }
+.kb span { background: rgba(255, 255, 255, .75); border-radius: 10px; text-align: center; padding: 9px 8px; font-size: 14px; color: #2b6b93; font-weight: 600; }
+
+.browser { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -24px rgba(60, 40, 30, .35); }
+.browser .dots { display: flex; gap: 6px; padding: 10px 14px; background: var(--soft); }
+.browser .dots i { width: 10px; height: 10px; border-radius: 50%; background: #d8c8bd; }
+.browser img { width: 100%; }
+
+.plan { display: grid; gap: 14px; align-content: start; }
+.plan.pro { border: 2px solid var(--ink); }
+.price { font-family: var(--serif); font-size: clamp(36px, 7vw, 50px); line-height: 1; }
+.price small { font: 400 15px -apple-system, sans-serif; color: var(--muted); }
+.tiers { display: grid; gap: 0; margin-top: 4px; }
+.tiers div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.tiers div b { white-space: nowrap; }
+
+.g3.three .card { display: grid; gap: 6px; align-content: start; }
+.fin { text-align: center; }
+.fin .lead { margin-left: auto; margin-right: auto; }
+footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .rv { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 900px) {
+  .hero .grid, .g2, .tgwrap, .calc { grid-template-columns: 1fr; }
+  .g3, .g4, .steps { grid-template-columns: 1fr 1fr; }
+  .shots { grid-template-columns: 1fr; gap: 34px; }
+  .phone { max-width: 290px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16.5px; }
+  .wrap { padding: 0 18px; }
+  .g3, .g4, .steps { grid-template-columns: 1fr; }
+  .nav a { padding: 8px 10px; }
+  .btn { width: 100%; }
+  .card { padding: 20px; }
+  .calc label { grid-template-columns: 1fr 92px; }
+  .logo { font-size: 21px; }
+}
+@media print { .top { position: static; } .js .rv { opacity: 1; transform: none; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">AMOR<small>BEAUTY STUDIO</small></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#how">Как это работает</a><a href="#assistant">Помощник</a><a href="#owner">Для вас</a><a href="#options">Instagram</a><a href="#pilot">Условия</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="rv">
+      <span class="badge">Подготовлено лично для AMOR BEAUTY STUDIO</span>
+      <h1>Запись клиенток работает за вас</h1>
+      <p class="lead">Клиентка записывается сама за минуту, получает напоминание и переносит визит одним нажатием. Вы и мастера видите все записи в Telegram, а умный помощник отвечает на вопросы, пока вы заняты работой.</p>
+      <div class="row"><a class="btn" href="#how">Посмотреть, как это работает</a><a class="btn ghost" href="#calc">Сколько вы теряете сейчас</a></div>
+    </div>
+    <div class="pics rv"><img src="assets/w4.jpg" alt="" loading="eager"><img src="assets/w3.jpg" alt="" loading="eager"></div>
+  </div>
+</section>
+
+<section class="alt" id="pain">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Знакомо?</p><h2>Что сейчас отнимает у вас время и деньги</h2></div>
+    <div class="g3">
+      <div class="card item rv"><div class="ico">💬</div><b>Сообщения без ответа</b><p>Клиентка пишет вечером или во время процедуры. Пока вы освободитесь, она уже записалась в другое место.</p></div>
+      <div class="card item rv"><div class="ico">⏰</div><b>Забытые записи</b><p>Клиентка не пришла и не предупредила. Мастер час простаивает, а это деньги.</p></div>
+      <div class="card item rv"><div class="ico">🔁</div><b>Бесконечные переписки</b><p>«А когда у вас есть окно?», «А можно перенести?» Каждый раз это 5–10 минут вашего времени.</p></div>
+      <div class="card item rv"><div class="ico">📓</div><b>Записи в разных местах</b><p>Блокнот, директ, мессенджеры мастеров. Легко потерять запись или записать двух клиенток на одно время.</p></div>
+      <div class="card item rv"><div class="ico">📱</div><b>Личные номера мастеров</b><p>Клиентки пишут мастерам напрямую, и при смене мастера контакты уходят вместе с ним.</p></div>
+      <div class="card item rv"><div class="ico">❓</div><b>Нет цифр</b><p>Откуда приходят клиентки, сколько не пришло и сколько вы теряете, сейчас не видно.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Сколько это стоит</p><h2>Посчитаем на ваших цифрах</h2></div>
+    <p class="callout rv">✍️ Заполните поля примерными данными вашего салона: прикиньте, сколько у вас обычно сообщений, неявок и какой средний чек. Сейчас в полях стоят цифры для примера, замените их своими.</p>
+    <div class="calc rv">
+      <div class="card">
+        <label>Сообщений в директе за неделю<input id="a" type="number" inputmode="numeric" value="40" min="0"></label>
+        <label>Из них не дождались ответа, %<input id="b" type="number" inputmode="numeric" value="25" min="0" max="100"></label>
+        <label>Из них записались бы, %<input id="c" type="number" inputmode="numeric" value="40" min="0" max="100"></label>
+        <label>Неявок и поздних отмен в месяц<input id="d" type="number" inputmode="numeric" value="8" min="0"></label>
+        <label>Средний чек, €<input id="e" type="number" inputmode="numeric" value="45" min="0"></label>
+        <p class="note" style="padding-top:12px">Это пример, а не данные вашего салона. Точные цифры можно взять из директа и записной книжки, но даже на глаз картина станет понятной.</p>
+      </div>
+      <div class="card res">
+        <div><span class="note">Уходит к другим из-за долгого ответа</span><div class="big" id="r1">0 €</div></div>
+        <div><span class="note">Теряется на неявках</span><div class="big" id="r2">0 €</div></div>
+        <div class="tot"><span class="note">Итого в месяц</span><div class="big" id="rt">0 €</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Как это выглядит для клиентки</p><h2>Всё просто и привычно, как в любом удобном сервисе записи</h2></div>
+    <div class="steps">
+      <div class="card rv"><b>Увидела вас в Instagram</b><p>Нажала «Записаться» в профиле, в сторис или в ответе на сообщение.</p></div>
+      <div class="card rv"><b>Выбрала время</b><p>Услуга, мастер, день. Видит только свободное время, наложений не бывает.</p></div>
+      <div class="card rv"><b>Получила подтверждение</b><p>Запись сразу появилась у вас и у мастера. Telegram-бот для напоминаний она может подключить по желанию.</p></div>
+      <div class="card rv"><b>Пришла вовремя</b><p>Накануне напомнили. Не получается? Перенесла или отменила нажатием, без звонков.</p></div>
+    </div>
+    <div class="shots">
+      <figure class="rv"><div class="phone"><img src="assets/shot-services.png" alt="Выбор услуги на сайте записи" loading="lazy"></div><figcaption class="cap">1. Выбирает услугу</figcaption></figure>
+      <figure class="rv"><div class="phone"><img src="assets/shot-time.png" alt="Выбор мастера и времени" loading="lazy"></div><figcaption class="cap">2. Мастер, день и свободное время</figcaption></figure>
+      <figure class="rv"><div class="phone"><img src="assets/shot-done.png" alt="Запись подтверждена" loading="lazy"></div><figcaption class="cap">3. Готово, она записана</figcaption></figure>
+    </div>
+    <p class="lead rv" style="text-align:center;margin-left:auto;margin-right:auto">Это настоящий сайт записи, собранный на услугах, ценах и фото AMOR. Клиентке не обязательно пользоваться Telegram: она может просто записаться онлайн. Запись всё равно сохраняется, а вы и мастер сразу получаете уведомление с её именем и телефоном.</p>
+  </div>
+</section>
+
+<section id="bot">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Telegram-помощник для клиенток</p><h2>Что получает клиентка и что это даёт вам</h2></div>
+    <p class="callout rv">🔗 Ссылку на онлайн-запись можно добавить в раздел «Сайт» вашей карточки в Google Картах. А если захотите, сделаем для вас отдельный сайт с онлайн-записью, дизайн которого подберём под ваши пожелания.</p>
+    <div class="tgwrap" style="margin-bottom:34px">
+      <div class="tg rv">
+        <div class="bar"><span class="av">A</span>AMOR · помощник</div>
+        <div class="msg bot">✅ <b>Запись подтверждена</b><br>Маникюр с однотонным покрытием<br>Мастер: Анастасия<br>Пт 04.12 в 12:00 (120 мин)<br>Avenida de las Habaneras 81</div>
+        <div class="kb"><div><span>Перенести</span><span>Отменить</span></div></div>
+        <div class="msg bot">⏰ Напоминание о визите<br>Маникюр, Анастасия<br>Завтра в 12:00</div>
+        <div class="kb"><div><span>Приду ✅</span></div><div><span>Перенести</span><span>Отменить</span></div></div>
+        <div class="msg me">Сколько стоит наращивание ресниц 4-6D?</div>
+        <div class="msg bot"><small>Помощник</small>Наращивание ресниц 4-6D стоит 50€ и займёт 4 часа. Для записи нажмите «Записаться» в меню.</div>
+      </div>
+      <div class="rv">
+        <h3 style="margin-bottom:14px">Так выглядит помощник в Telegram</h3>
+        <ul class="list">
+          <li>Подтверждение приходит сразу после записи.</li>
+          <li>Накануне бот напоминает и предлагает три кнопки.</li>
+          <li>Клиентка задаёт вопрос текстом, помощник отвечает за секунды.</li>
+          <li>Нужен человек? Сообщение уходит вам, ответ приходит в тот же чат.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="g4">
+      <div class="card item rv"><div class="ico">✅</div><b>Подтверждение записи</b><p>Сразу после записи: что, когда, у кого и адрес.</p><span class="win">→ меньше путаницы и «я не знала»</span></div>
+      <div class="card item rv"><div class="ico">🔔</div><b>Напоминание накануне</b><p>Кнопки «Приду», «Перенести», «Отменить».</p><span class="win">→ меньше неявок</span></div>
+      <div class="card item rv"><div class="ico">🔁</div><b>Перенос и отмена в одно нажатие</b><p>Бот предлагает только реально свободное время.</p><span class="win">→ освободившееся время продаётся снова</span></div>
+      <div class="card item rv"><div class="ico">💬</div><b>Ответы в любое время</b><p>Цены, длительность, адрес, график, ночью и в выходные.</p><span class="win">→ ни одна клиентка не ждёт ответа</span></div>
+      <div class="card item rv"><div class="ico">🙋</div><b>Связь с менеджером</b><p>Нужен человек? Сообщение приходит вам, ответ видит клиентка в том же чате.</p><span class="win">→ личные номера мастеров скрыты</span></div>
+      <div class="card item rv"><div class="ico">💅</div><b>«Пора на повторную процедуру»</b><p>Через нужный срок бот зовёт на коррекцию со ссылкой на запись.</p><span class="win">→ повторные визиты без вашего напоминания</span></div>
+      <div class="card item rv"><div class="ico">⭐</div><b>Оценка визита</b><p>Довольных ведём оставить отзыв на Google, недовольных к вам лично.</p><span class="win">→ растут отзывы, проблемы решаются тихо</span></div>
+      <div class="card item rv"><div class="ico">🎁</div><b>Скидка за постоянство</b><p>Бот считает визиты. Каждый 5-й со скидкой 10% (условия задаёте вы).</p><span class="win">→ клиентки возвращаются</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="assistant">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Умный помощник (ИИ)</p><h2>Отвечает как администратор, который знает ваш прайс наизусть</h2></div>
+    <div class="g2" style="align-items:center">
+      <div class="tg rv" style="margin:0">
+        <div class="bar"><span class="av">A</span>AMOR · помощник</div>
+        <div class="msg me">Где вы находитесь и до скольки работаете?</div>
+        <div class="msg bot"><small>Помощник</small>Мы по адресу Avenida de las Habaneras 81, Torrevieja. Работаем с понедельника по субботу, с 10:00 до 19:00.</div>
+        <div class="msg me">Hola, ¿cuánto cuesta la depilación láser de piernas completas?</div>
+        <div class="msg bot"><small>Помощник</small>El precio es de 60€ para mujer y 65€ para hombre.</div>
+        <div class="msg me">Хочу скидку на маникюр</div>
+        <div class="msg bot"><small>Помощник</small>Передала менеджеру, она ответит здесь в ближайшее время.</div>
+        <div class="msg bot"><small>Менеджер</small>Добрый день! Скидка 10% на первый визит.</div>
+      </div>
+      <div class="card rv">
+        <ul class="list">
+          <li><b>Отвечает сразу</b>, в любое время суток, на русском, испанском и английском.</li>
+          <li><b>Знает ваши услуги:</b> цены, длительность, кто из мастеров что делает, адрес и график. Берёт данные из вашего прайса и не выдумывает.</li>
+          <li><b>Не заменяет вас там, где нужен человек.</b> Просьба о менеджере, жалоба, скидка, вопрос про результат или фото дизайна сразу уходят вам.</li>
+          <li><b>Вы отвечаете в том же чате.</b> Клиентка видит ваш ответ в боте, а ваш личный номер остаётся скрытым.</li>
+          <li><b>Настроим под вас:</b> тон общения, что помощник отвечает сам, а что сразу передаёт вам, и где проходят границы его ответов. Всё это обсуждаем лично и меняем по вашим пожеланиям.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="owner">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Для вас и мастеров</p><h2>Ваша панель управления: просто Telegram</h2></div>
+    <div class="g3">
+      <div class="card item rv"><div class="ico">🆕</div><b>Новые записи сразу у вас и у мастера</b><p>С именем, телефоном, источником и пометкой «новая» или «постоянная клиентка». Даже если клиентка не открыла бота, уведомление придёт.</p></div>
+      <div class="card item rv"><div class="ico">🌙</div><b>Расписание на завтра каждый вечер</b><p>По мастерам. Тем, кто не пользуется ботом, подскажем, кому напомнить лично по телефону.</p></div>
+      <div class="card item rv"><div class="ico">🗓</div><b>Мастер сам задаёт график</b><p>Рабочие дни, часы, перерыв, особый день, отпуск. Кнопками, за полминуты. Клиентки видят только реальное время.</p></div>
+      <div class="card item rv"><div class="ico">🛡</div><b>Без накладок и ошибок</b><p>Маникюр на 2 часа или ресницы на 4: система сама блокирует нужное время у нужного мастера.</p></div>
+      <div class="card item rv"><div class="ico">⚠️</div><b>Изменили график? Предупредим</b><p>Если на новые часы уже есть записи, покажем их и в одно нажатие предложим клиенткам перенос.</p></div>
+      <div class="card item rv"><div class="ico">➕</div><b>Запись по телефону</b><p>Администратор добавляет клиентку вручную за несколько нажатий, и она попадает в общий журнал.</p></div>
+      <div class="card item rv"><div class="ico">✅</div><b>«Пришла / не пришла»</b><p>Одна кнопка после визита: клиентке уходит просьба об оценке, неявки попадают в статистику.</p></div>
+      <div class="card item rv"><div class="ico">📊</div><b>Цифры с первого дня</b><p>Откуда записи (профиль, сторис, автоответ), сколько подтвердили и пришли, выручка, потери на неявках, оценки.</p></div>
+      <div class="card item rv"><div class="ico">🗒</div><b>Итоги недели</b><p>Каждое воскресенье короткий отчёт: что получилось и где теряются деньги.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="journal">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Порядок и безопасность</p><h2>Все записи всегда в одном понятном месте</h2></div>
+    <div class="g2" style="align-items:center">
+      <div class="browser rv"><div class="dots"><i></i><i></i><i></i></div><img src="assets/shot-journal.png" alt="Журнал записей: таблица с фильтрами" loading="lazy"></div>
+      <div class="card rv">
+        <ul class="list">
+          <li><b>Один журнал для всего:</b> записи с сайта, из Instagram и те, что добавил администратор.</li>
+          <li><b>Открывается как таблица</b> на компьютере и телефоне, фильтры по мастеру, дню и статусу, выгрузка в Excel и Google Таблицы в один клик.</li>
+          <li><b>Данные принадлежат вам.</b> Даже если Telegram выключен, записи и контакты клиенток остаются у вас в журнале.</li>
+          <li><b>Ничего не потеряется</b> при смене мастера или телефона: история ваших клиенток хранится у вас.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="options">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Два варианта для Instagram</p><h2>Выберите, как отвечать клиенткам в Instagram</h2></div>
+    <div class="g2">
+      <div class="card plan rv">
+        <span class="badge" style="justify-self:start;margin:0">Старт</span>
+        <div class="price">Бесплатно</div>
+        <p class="note">Instagram остаётся как сейчас, ничего подключать не нужно.</p>
+        <ul class="list">
+          <li>Автоответ в директе со ссылкой на онлайн-запись и на Telegram-бота (встроенные функции Instagram).</li>
+          <li>Запись на сайте, Telegram-бот и умный помощник работают в полном объёме.</li>
+          <li>Журнал записей, уведомления, графики мастеров, метрики.</li>
+          <li>Клиентка получает ссылку и записывается сама, вопросы задаёт боту в Telegram.</li>
+        </ul>
+      </div>
+      <div class="card plan pro rv">
+        <span class="badge" style="justify-self:start;margin:0">Всё в Instagram</span>
+        <div class="price">от 14 $ <small>/ мес за платформу</small></div>
+        <p class="note">Умный помощник работает прямо в директе: запись проходит так же, как сейчас, в переписке.</p>
+        <ul class="list">
+          <li>Помощник отвечает на сообщения в Instagram: цены, время, адрес.</li>
+          <li>Клиентка общается и записывается онлайн, не выходя из Instagram. Telegram ей не нужен.</li>
+          <li>Подключение через официальную платформу-партнёра Meta, без рискованных обходных путей для аккаунта.</li>
+          <li>Все записи попадают в тот же журнал и в ваш Telegram.</li>
+        </ul>
+        <div class="tiers">
+          <div><span>Free: до 25 контактов в месяц</span><b>0 $</b></div>
+          <div><span>Essential: от 250 контактов</span><b>от 14 $ (≈17 $ помесячно)</b></div>
+          <div><span>Pro: от 2 500 контактов, рассылки, расширенная автоматизация</span><b>от 29 $ (≈39 $)</b></div>
+        </div>
+        <p class="note">Цена зависит от числа активных диалогов в месяц. У вас около 1 200 подписчиков, поэтому тарифа Pro (до 2 500 контактов) вам хватит с запасом. Начать можно со «Старта» и перейти позже.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="switch">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Переход без стресса</p><h2>Ничего переучивать не нужно</h2></div>
+    <div class="g3 three" style="margin-bottom:22px">
+      <div class="card item rv"><div class="ico">1</div><b>Мы настраиваем всё за вас</b><p>Берём ваш прайс, мастеров и графики, оформляем сайт записи в цветах AMOR. От вас только подтвердить услуги и часы.</p></div>
+      <div class="card item rv"><div class="ico">2</div><b>Мастерам 10 минут</b><p>Нажать «Старт» в Telegram и выбрать свой график. Дальше всё подсказывают кнопки. Telegram у вас уже есть.</p></div>
+      <div class="card item rv"><div class="ico">3</div><b>Работаем параллельно</b><p>Первое время можно вести записи и по-старому. Клиентки записываются как привыкли, просто быстрее.</p></div>
+    </div>
+    <div class="g2">
+      <div class="card rv">
+        <h3 style="margin-bottom:14px">Вам не придётся</h3>
+        <ul class="list">
+          <li>Отвечать на одни и те же вопросы про цены и время.</li>
+          <li>Звонить и писать с напоминаниями.</li>
+          <li>Вести отдельную админку: мастера задают график кнопками в Telegram.</li>
+          <li>Давать клиенткам личный номер мастера: переписка идёт через бота.</li>
+          <li>Платить за подключение пилота и ставить программы на компьютер.</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3 style="margin-bottom:14px">Всё подстроим лично под вас</h3>
+        <ul class="list">
+          <li><b>Уже работает:</b> график и длительность по мастерам, напоминания, оценки, повторные визиты, скидка за 5-й визит, метрики, журнал.</li>
+          <li><b>Добавим по вашему запросу:</b> предоплата для длинных процедур, подарочные сертификаты, акции и рассылки, лист ожидания на освободившееся время, поздравления с днём рождения, свои тексты и правила.</li>
+          <li><b>Дизайн сайта записи</b> (цвета, шрифты, фото, тексты, кнопки) можем полностью изменить и править под ваши пожелания.</li>
+          <li>Любая функция, которой вам не хватает, настраивается под вас.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pilot">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Условия пилота</p><h2>Бесплатно, без обязательств, 6–8 недель</h2></div>
+    <div class="g2">
+      <div class="card rv">
+        <ul class="list">
+          <li><b>Цена:</b> пилот бесплатный, платформа для Instagram по желанию.</li>
+          <li><b>Запуск:</b> 1–2 недели, затем 4–6 недель работы и замеры результата.</li>
+          <li><b>От вас:</b> актуальные услуги, мастера и графики, 15 минут раз в неделю на обратную связь.</li>
+          <li><b>Взамен:</b> разрешение использовать обезличенные цифры как кейс и честный отзыв по итогам.</li>
+          <li><b>Выход:</b> в любой момент вернуться к прежнему способу, журнал записей остаётся у вас.</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3 style="margin-bottom:14px">Что вы получите через 6–8 недель</h3>
+        <ul class="list">
+          <li>Меньше неявок и потерянных клиенток.</li>
+          <li>Свободные часы в расписании заполняются сами.</li>
+          <li>Цифры: сколько записей пришло из Instagram, сколько клиенток вернулись, сколько вы заработали.</li>
+          <li>Решение: оставить систему, расширить её или вернуться к прежнему способу.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt fin">
+  <div class="wrap rv">
+    <p class="eyebrow">Что дальше</p>
+    <h2>Давайте запустим это для AMOR</h2>
+    <p class="lead">Если вам понравилось, просто ответьте на сообщение, с которым пришла эта страница. Обсудим детали, возьмём ваш прайс и графики мастеров, и через 1–2 недели ваши клиентки смогут записываться сами.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Страница подготовлена лично для AMOR BEAUTY STUDIO · Torrevieja</div></footer>
+
+<script>
+const v = id => +document.getElementById(id).value || 0
+const eur = n => Math.round(n).toLocaleString('ru') + ' €'
+const calc = () => {
+  const r1 = v('a') * 4.3 * v('b') / 100 * v('c') / 100 * v('e')
+  const r2 = v('d') * v('e')
+  document.getElementById('r1').textContent = eur(r1)
+  document.getElementById('r2').textContent = eur(r2)
+  document.getElementById('rt').textContent = eur(r1 + r2)
+}
+document.querySelectorAll('.calc input').forEach(x => x.oninput = calc)
+calc()
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 }) : null
+document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'))
+</script>
+</body>
+</html>
