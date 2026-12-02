@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Журнал записей — демо</title>
+<link rel="icon" href="data:,">
+<script src="journal-demo.js"></script>
+<style>
+:root { --bg: #faf6f2; --card: #fff; --ink: #2f2622; --muted: #8c7a70; --acc: #a97d6b; --acc-d: #7c5546; --line: #eadfd7; --soft: #f3e9e2; --serif: "Cormorant Garamond", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px clamp(16px, 4vw, 48px) 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: end; margin-bottom: 18px; }
+h1 { font-family: var(--serif); font-size: 34px; }
+.sub { color: var(--muted); font-size: 14px; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.kpi div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; min-width: 120px; }
+.kpi b { display: block; font-family: var(--serif); font-size: 28px; line-height: 1.1; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+.seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+.seg button { border: 0; background: none; padding: 7px 14px; border-radius: 99px; font: inherit; cursor: pointer; }
+.seg button.on { background: var(--ink); color: #fff; }
+select, input { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font: inherit; color: var(--ink); }
+.btn { height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; margin-left: auto; }
+.wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+table { width: 100%; border-collapse: collapse; min-width: 860px; }
+th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--card); }
+td { padding: 12px 14px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td small { display: block; color: var(--muted); }
+.st { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.st.new { background: #efe4dc; color: var(--acc-d); }
+.st.confirmed { background: #dcecdf; color: #3e7a52; }
+.st.done { background: #e3e9f3; color: #3f5b8f; }
+.st.noshow { background: #f6dcd8; color: #a1403a; }
+.st.cancelled { background: #eee; color: #777; }
+.empty { padding: 40px; text-align: center; color: var(--muted); }
+a { color: var(--acc-d); }
+.demo-bar { background: #2f2622; color: #f3e9e2; font-size: 13px; line-height: 1.4; padding: 9px 16px; text-align: center; margin: -24px calc(-1 * clamp(16px, 4vw, 48px)) 18px; }
+.demo-bar a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="demo-bar">Демо-версия журнала на вымышленных записях. Всё работает: фильтры, поиск, выгрузка в Excel. <a href="../index.html#journal">← Вернуться к презентации</a></div>
+<header>
+  <div><h1>Журнал записей</h1><p class="sub">Все записи салона в одном месте: сайт, Instagram и ручные записи администратора</p></div>
+  <a class="btn" id="csv" href="api/journal.csv">Скачать в Excel</a>
+</header>
+<div class="kpi" id="kpi"></div>
+<div class="bar">
+  <div class="seg" id="per"><button data-p="today">Сегодня</button><button data-p="week">7 дней</button><button data-p="all" class="on">Все</button></div>
+  <select id="ms"><option value="">Все мастера</option></select>
+  <select id="stt"><option value="">Все статусы</option><option value="new">Новая</option><option value="confirmed">Подтверждена</option><option value="done">Была</option><option value="noshow">Не пришла</option><option value="cancelled">Отменена</option></select>
+  <input id="q" type="search" placeholder="Имя или телефон">
+</div>
+<div class="wrap"><table><thead><tr><th>Дата</th><th>Мастер</th><th>Услуга</th><th>Клиент</th><th>Статус</th><th>Источник</th><th>Бот</th></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="empty" hidden>Записей по этим условиям нет</div></div>
+<script>
+const $ = id => document.getElementById(id)
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const pad = n => String(n).padStart(2, '0')
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+let per = 'all'
+const SRC = { instagram_bio: 'Ссылка в профиле', story: 'Сторис', auto_reply: 'Автоответ', admin: 'Администратор', bot: 'Через бота', link: 'Сайт' }
+const qs = () => {
+  const p = new URLSearchParams()
+  const t = new Date()
+  if (per === 'today') { p.set('from', ymd(t)); p.set('to', ymd(t)) }
+  if (per === 'week') { p.set('from', ymd(t)); p.set('to', ymd(new Date(t.getTime() + 6 * 864e5))) }
+  if ($('ms').value) p.set('master', $('ms').value)
+  if ($('stt').value) p.set('status', $('stt').value)
+  if ($('q').value.trim()) p.set('q', $('q').value.trim())
+  return p.toString()
+}
+const load = async () => {
+  const r = await fetch(`api/journal?${qs()}`)
+  const { rows, masters } = await r.json()
+  if ($('ms').options.length === 1) masters.forEach(m => $('ms').add(new Option(m.name, m.id)))
+  $('csv').href = `api/journal.csv?${qs()}`
+  const n = s => rows.filter(x => x.status === s).length
+  $('kpi').innerHTML = [['Всего', rows.length], ['Ожидают', n('new') + n('confirmed')], ['Были', n('done')], ['Не пришли', n('noshow')], ['Отмены', n('cancelled')]].map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')
+  $('empty').hidden = rows.length > 0
+  $('tb').innerHTML = rows.slice().sort((a, b) => a.start_at - b.start_at).map(r => `<tr><td><b>${esc(r.day.slice(8))}.${esc(r.day.slice(5, 7))}</b> ${esc(r.time)}<small>${r.min} мин</small></td><td>${esc(r.master)}</td><td>${esc(r.service)}<small>${esc(r.price)} €</small></td><td>${esc(r.name)}<small>${esc(r.phone)}${r.visits ? ` · визитов: ${r.visits}` : ''}</small></td><td><span class="st ${esc(r.status)}">${esc(r.statusRu)}</span>${r.rating ? `<small>${'★'.repeat(r.rating)}</small>` : ''}</td><td>${esc(SRC[r.src] || r.src || 'Сайт')}</td><td>${r.bot ? '✓' : '—'}</td></tr>`).join('')
+}
+$('per').onclick = e => { const b = e.target.closest('button'); if (!b) return; per = b.dataset.p; document.querySelectorAll('#per button').forEach(x => x.classList.toggle('on', x === b)); load() }
+;['ms', 'stt'].forEach(id => $(id).onchange = load)
+$('q').oninput = load
+load()
+setInterval(load, 15000)
+</script>
+</body>
+</html>
