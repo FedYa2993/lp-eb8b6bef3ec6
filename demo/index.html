@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#faf6f2">
+<link rel="icon" href="data:,">
+<title>AMOR BEAUTY STUDIO — онлайн-запись (демо)</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.demo-bar { background: #2f2622; color: #f3e9e2; font-size: 13px; line-height: 1.4; padding: 9px 16px; text-align: center; }
+.demo-bar a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+.demo-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="demo-bar">Демо-версия: так клиентка видит запись. Записи здесь не сохраняются. <a href="../index.html">← Вернуться к презентации</a></div>
+<header class="top">
+  <a class="logo" href="./index.html"><span>AMOR</span><small>BEAUTY STUDIO</small></a>
+  <a class="ig" id="ig" href="#" target="_blank" rel="noopener">Instagram</a>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+    <p class="eyebrow" id="where"></p>
+    <h1>Запишитесь за минуту</h1>
+    <p class="sub">Выберите процедуру, мастера и удобное время. Напомним о визите и поможем перенести запись одним нажатием.</p>
+    <div class="cta"><a class="btn" href="#services">Выбрать услугу</a></div>
+    <div id="gal" class="gal"></div>
+  </section>
+
+  <nav class="steps" id="steps" aria-label="Шаги записи">
+    <span data-s="1" class="on">Услуга</span><i></i><span data-s="2">Время</span><i></i><span data-s="3">Данные</span>
+  </nav>
+
+  <section id="step-svc" class="step act">
+    <h2 id="services">Услуги</h2>
+    <div id="chips" class="chips" role="tablist"></div>
+    <div id="list" class="list"></div>
+  </section>
+
+  <section id="step-dt" class="step">
+    <button class="back" type="button" onclick="goSvc()">← Услуги</button>
+    <div id="chosen" class="chosen"></div>
+    <h3>Мастер</h3>
+    <div id="mstrs" class="masters"></div>
+    <h3>Дата</h3>
+    <div id="cal" class="cal"></div>
+    <h3>Время</h3>
+    <div id="slots" class="slots" aria-live="polite"></div>
+  </section>
+
+  <section id="step-form" class="step">
+    <button class="back" type="button" onclick="goDt()">← Время</button>
+    <h2>Ваши данные</h2>
+    <div id="sum" class="chosen"></div>
+    <form id="book-f" novalidate>
+      <label class="f"><span>Имя</span><input id="n" type="text" autocomplete="name" placeholder="Как к вам обращаться" required></label>
+      <label class="f"><span>Телефон</span><input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+34 600 000 000" required></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn wide" type="submit" id="go">Записаться</button>
+      <p class="hint">Это демонстрация: вводите любые данные, ничего не отправляется и не сохраняется.</p>
+    </form>
+  </section>
+
+  <section id="step-ok" class="step">
+    <div class="done">
+      <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 14-16"/></svg>
+      <h2>Вы записаны!</h2>
+      <div id="ok-d" class="chosen"></div>
+      <div id="bot-c"></div>
+      <div class="perks">
+        <h3>Что ещё умеет бот</h3>
+        <ul>
+          <li><b>Записывает без сайта.</b> Новая процедура в пару нажатий, бот уже знает вас.</li>
+          <li><b>Даёт персональные скидки.</b> За постоянство, например скидка 10% на каждый 5-й визит.</li>
+          <li><b>Первой сообщает о предложениях.</b> Акции и скидки салона приходят вам лично, без лишних рассылок: отключить можно в одно нажатие.</li>
+          <li><b>Переносит и отменяет запись</b> без звонков, бот показывает только свободное время.</li>
+          <li><b>Отвечает на вопросы</b> про цены, адрес и график в любое время.</li>
+          <li><b>Зовёт на повторную процедуру,</b> когда пора освежить маникюр или ресницы.</li>
+        </ul>
+      </div>
+      <button class="btn ghost wide" type="button" id="ics">Добавить в календарь</button>
+      <button class="link" type="button" onclick="location.reload()">Записаться ещё</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="f"></footer>
+<script src="demo.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

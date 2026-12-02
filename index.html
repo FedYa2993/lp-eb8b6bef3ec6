@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#faf6f2">
+<link rel="icon" href="data:,">
 <title>AMOR BEAUTY STUDIO — запись клиенток на автопилоте</title>
 <style>
 :root { --bg: #faf6f2; --ink: #2f2622; --acc: #a97d6b; --acc-d: #7c5546; --card: #fff; --line: #eadfd7; --soft: #f3e9e2; --muted: #7d6b61; --serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif; --r: 20px; }
@@ -53,6 +54,9 @@ section.alt { background: #f5ede7; }
 .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.g5 .item b { font-size: 16.5px; }
+.g5 .item p { font-size: 14.5px; }
 .item .ico { width: 46px; height: 46px; border-radius: 14px; background: var(--soft); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
 .item b { display: block; font-size: 18px; line-height: 1.25; margin-bottom: 6px; }
 .item p { color: var(--muted); font-size: 15.5px; }
@@ -118,14 +122,14 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
 
 @media (max-width: 900px) {
   .hero .grid, .g2, .tgwrap, .calc { grid-template-columns: 1fr; }
-  .g3, .g4, .steps { grid-template-columns: 1fr 1fr; }
+  .g3, .g4, .g5, .steps { grid-template-columns: 1fr 1fr; }
   .shots { grid-template-columns: 1fr; gap: 34px; }
   .phone { max-width: 290px; }
 }
 @media (max-width: 560px) {
   body { font-size: 16.5px; }
   .wrap { padding: 0 18px; }
-  .g3, .g4, .steps { grid-template-columns: 1fr; }
+  .g3, .g4, .g5, .steps { grid-template-columns: 1fr; }
   .nav a { padding: 8px 10px; }
   .btn { width: 100%; }
   .card { padding: 20px; }
@@ -142,7 +146,7 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
   <div class="wrap">
     <a class="logo" href="#top">AMOR<small>BEAUTY STUDIO</small></a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#how">Как это работает</a><a href="#assistant">Помощник</a><a href="#owner">Для вас</a><a href="#options">Instagram</a><a href="#pilot">Условия</a>
+      <a href="demo/index.html"><b>Сайт записи ↗</b></a><a href="#how">Как это работает</a><a href="#assistant">Помощник</a><a href="#owner">Для вас</a><a href="#options">Instagram</a><a href="#pilot">Условия</a>
     </nav>
   </div>
 </header>
@@ -155,7 +159,7 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
       <span class="badge">Подготовлено лично для AMOR BEAUTY STUDIO</span>
       <h1>Запись клиенток работает за вас</h1>
       <p class="lead">Клиентка записывается сама за минуту, получает напоминание и переносит визит одним нажатием. Вы и мастера видите все записи в Telegram, а умный помощник отвечает на вопросы, пока вы заняты работой.</p>
-      <div class="row"><a class="btn" href="#how">Посмотреть, как это работает</a><a class="btn ghost" href="#calc">Сколько вы теряете сейчас</a></div>
+      <div class="row"><a class="btn" href="demo/index.html">Открыть сайт записи и попробовать</a><a class="btn ghost" href="#how">Как это работает</a></div>
     </div>
     <div class="pics rv"><img src="assets/w4.jpg" alt="" loading="eager"><img src="assets/w3.jpg" alt="" loading="eager"></div>
   </div>
@@ -211,7 +215,8 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
       <figure class="rv"><div class="phone"><img src="assets/shot-time.png" alt="Выбор мастера и времени" loading="lazy"></div><figcaption class="cap">2. Мастер, день и свободное время</figcaption></figure>
       <figure class="rv"><div class="phone"><img src="assets/shot-done.png" alt="Запись подтверждена" loading="lazy"></div><figcaption class="cap">3. Готово, она записана</figcaption></figure>
     </div>
-    <p class="lead rv" style="text-align:center;margin-left:auto;margin-right:auto">Это настоящий сайт записи, собранный на услугах, ценах и фото AMOR. Клиентке не обязательно пользоваться Telegram: она может просто записаться онлайн. Запись всё равно сохраняется, а вы и мастер сразу получаете уведомление с её именем и телефоном.</p>
+    <div class="row rv" style="justify-content:center"><a class="btn" href="demo/index.html">Открыть сайт записи и записаться самой</a></div>
+    <p class="lead rv" style="text-align:center;margin-left:auto;margin-right:auto">Это сайт записи, собранный на услугах, ценах и фото AMOR. Нажмите кнопку выше и пройдите запись сами: выберите услугу, мастера и время (в демо-версии ничего не сохраняется). Клиентке не обязательно пользоваться Telegram: она может просто записаться онлайн. Запись всё равно сохраняется, а вы и мастер сразу получаете уведомление с её именем и телефоном.</p>
   </div>
 </section>
 
@@ -228,6 +233,8 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
         <div class="kb"><div><span>Приду ✅</span></div><div><span>Перенести</span><span>Отменить</span></div></div>
         <div class="msg me">Сколько стоит наращивание ресниц 4-6D?</div>
         <div class="msg bot"><small>Помощник</small>Наращивание ресниц 4-6D стоит 50€ и займёт 4 часа. Для записи нажмите «Записаться» в меню.</div>
+        <div class="msg bot">🎁 <b>AMOR BEAUTY STUDIO</b><br>Скидка 10% на ресницы до пятницы</div>
+        <div class="kb"><div><span>✍️ Записаться</span></div><div><span>🔕 Не присылать акции</span></div></div>
       </div>
       <div class="rv">
         <h3 style="margin-bottom:14px">Так выглядит помощник в Telegram</h3>
@@ -235,19 +242,23 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
           <li>Подтверждение приходит сразу после записи.</li>
           <li>Накануне бот напоминает и предлагает три кнопки.</li>
           <li>Клиентка задаёт вопрос текстом, помощник отвечает за секунды.</li>
+          <li>Хочет записаться снова? Выбирает процедуру, мастера и время прямо в чате.</li>
+          <li>Получает персональные скидки и первой узнаёт об акциях салона. Отключить предложения можно в одно нажатие.</li>
           <li>Нужен человек? Сообщение уходит вам, ответ приходит в тот же чат.</li>
         </ul>
       </div>
     </div>
-    <div class="g4">
+    <div class="g5">
       <div class="card item rv"><div class="ico">✅</div><b>Подтверждение записи</b><p>Сразу после записи: что, когда, у кого и адрес.</p><span class="win">→ меньше путаницы и «я не знала»</span></div>
       <div class="card item rv"><div class="ico">🔔</div><b>Напоминание накануне</b><p>Кнопки «Приду», «Перенести», «Отменить».</p><span class="win">→ меньше неявок</span></div>
       <div class="card item rv"><div class="ico">🔁</div><b>Перенос и отмена в одно нажатие</b><p>Бот предлагает только реально свободное время.</p><span class="win">→ освободившееся время продаётся снова</span></div>
+      <div class="card item rv"><div class="ico">✍️</div><b>Запись прямо в боте</b><p>Новая процедура в пару нажатий: бот уже знает клиентку, имя и телефон вводить не нужно.</p><span class="win">→ повторные записи без звонков</span></div>
       <div class="card item rv"><div class="ico">💬</div><b>Ответы в любое время</b><p>Цены, длительность, адрес, график, ночью и в выходные.</p><span class="win">→ ни одна клиентка не ждёт ответа</span></div>
       <div class="card item rv"><div class="ico">🙋</div><b>Связь с менеджером</b><p>Нужен человек? Сообщение приходит вам, ответ видит клиентка в том же чате.</p><span class="win">→ личные номера мастеров скрыты</span></div>
       <div class="card item rv"><div class="ico">💅</div><b>«Пора на повторную процедуру»</b><p>Через нужный срок бот зовёт на коррекцию со ссылкой на запись.</p><span class="win">→ повторные визиты без вашего напоминания</span></div>
+      <div class="card item rv"><div class="ico">🎁</div><b>Персональные скидки</b><p>Бот считает визиты: каждый 5-й со скидкой 10% (условия задаёте вы).</p><span class="win">→ клиентки возвращаются</span></div>
+      <div class="card item rv"><div class="ico">📣</div><b>Акции и предложения</b><p>Вы пишете одно сообщение, и все клиентки получают его в боте. Отключить можно в одно нажатие.</p><span class="win">→ заполняете свободные окна</span></div>
       <div class="card item rv"><div class="ico">⭐</div><b>Оценка визита</b><p>Довольных ведём оставить отзыв на Google, недовольных к вам лично.</p><span class="win">→ растут отзывы, проблемы решаются тихо</span></div>
-      <div class="card item rv"><div class="ico">🎁</div><b>Скидка за постоянство</b><p>Бот считает визиты. Каждый 5-й со скидкой 10% (условия задаёте вы).</p><span class="win">→ клиентки возвращаются</span></div>
     </div>
   </div>
 </section>
@@ -282,15 +293,18 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
 <section id="owner">
   <div class="wrap">
     <div class="head rv"><p class="eyebrow">Для вас и мастеров</p><h2>Ваша панель управления: просто Telegram</h2></div>
-    <div class="g3">
+    <div class="g4">
       <div class="card item rv"><div class="ico">🆕</div><b>Новые записи сразу у вас и у мастера</b><p>С именем, телефоном, источником и пометкой «новая» или «постоянная клиентка». Даже если клиентка не открыла бота, уведомление придёт.</p></div>
       <div class="card item rv"><div class="ico">🌙</div><b>Расписание на завтра каждый вечер</b><p>По мастерам. Тем, кто не пользуется ботом, подскажем, кому напомнить лично по телефону.</p></div>
       <div class="card item rv"><div class="ico">🗓</div><b>Мастер сам задаёт график</b><p>Рабочие дни, часы, перерыв, особый день, отпуск. Кнопками, за полминуты. Клиентки видят только реальное время.</p></div>
+      <div class="card item rv"><div class="ico">👩‍🎨</div><b>Вы видите и правите график любого мастера</b><p>Владелица открывает мастера и смотрит записи или меняет часы, не звоня и не переписываясь.</p></div>
       <div class="card item rv"><div class="ico">🛡</div><b>Без накладок и ошибок</b><p>Маникюр на 2 часа или ресницы на 4: система сама блокирует нужное время у нужного мастера.</p></div>
       <div class="card item rv"><div class="ico">⚠️</div><b>Изменили график? Предупредим</b><p>Если на новые часы уже есть записи, покажем их и в одно нажатие предложим клиенткам перенос.</p></div>
       <div class="card item rv"><div class="ico">➕</div><b>Запись по телефону</b><p>Администратор добавляет клиентку вручную за несколько нажатий, и она попадает в общий журнал.</p></div>
       <div class="card item rv"><div class="ico">✅</div><b>«Пришла / не пришла»</b><p>Одна кнопка после визита: клиентке уходит просьба об оценке, неявки попадают в статистику.</p></div>
+      <div class="card item rv"><div class="ico">📣</div><b>Акции в один клик</b><p>Написали текст, посмотрели предпросмотр, нажали «Отправить»: все клиентки в боте получили предложение.</p></div>
       <div class="card item rv"><div class="ico">📊</div><b>Цифры с первого дня</b><p>Откуда записи (профиль, сторис, автоответ), сколько подтвердили и пришли, выручка, потери на неявках, оценки.</p></div>
+      <div class="card item rv"><div class="ico">📒</div><b>Журнал в Telegram</b><p>Одним нажатием получаете таблицу всех записей: открывается в Excel и Google Таблицах.</p></div>
       <div class="card item rv"><div class="ico">🗒</div><b>Итоги недели</b><p>Каждое воскресенье короткий отчёт: что получилось и где теряются деньги.</p></div>
     </div>
   </div>
@@ -383,19 +397,19 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
 
 <section id="pilot">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Условия пилота</p><h2>Бесплатно, без обязательств, 6–8 недель</h2></div>
+    <div class="head rv"><p class="eyebrow">Условия пилота</p><h2>Бесплатно, без обязательств, 3–4 недели</h2></div>
     <div class="g2">
       <div class="card rv">
         <ul class="list">
           <li><b>Цена:</b> пилот бесплатный, платформа для Instagram по желанию.</li>
-          <li><b>Запуск:</b> 1–2 недели, затем 4–6 недель работы и замеры результата.</li>
+          <li><b>Сроки:</b> 1–2 недели запуск и ещё 1–2 недели работа и замеры результата, всего 3–4 недели.</li>
           <li><b>От вас:</b> актуальные услуги, мастера и графики, 15 минут раз в неделю на обратную связь.</li>
           <li><b>Взамен:</b> разрешение использовать обезличенные цифры как кейс и честный отзыв по итогам.</li>
           <li><b>Выход:</b> в любой момент вернуться к прежнему способу, журнал записей остаётся у вас.</li>
         </ul>
       </div>
       <div class="card rv">
-        <h3 style="margin-bottom:14px">Что вы получите через 6–8 недель</h3>
+        <h3 style="margin-bottom:14px">Что вы получите через 3–4 недели</h3>
         <ul class="list">
           <li>Меньше неявок и потерянных клиенток.</li>
           <li>Свободные часы в расписании заполняются сами.</li>
@@ -412,6 +426,7 @@ footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-siz
     <p class="eyebrow">Что дальше</p>
     <h2>Давайте запустим это для AMOR</h2>
     <p class="lead">Если вам понравилось, просто ответьте на сообщение, с которым пришла эта страница. Обсудим детали, возьмём ваш прайс и графики мастеров, и через 1–2 недели ваши клиентки смогут записываться сами.</p>
+    <div class="row" style="justify-content:center"><a class="btn" href="demo/index.html">Ещё раз посмотреть сайт записи</a></div>
   </div>
 </section>
 
